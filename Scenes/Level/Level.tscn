@@ -28,10 +28,31 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_4dwx7")
 
-[node name="Level" type="Node" unique_id=2109180939 node_paths=PackedStringArray("_tml")]
+[node name="Level" type="Node" unique_id=2109180939 node_paths=PackedStringArray("_tileLayers", "_floorTiles", "_wallTiless", "_targetTiless", "_boxesTiles", "_debug")]
 script = ExtResource("1_vbawi")
-_tml = NodePath("Floor")
+_tileLayers = NodePath("TileLayers")
+_floorTiles = NodePath("TileLayers/Floor")
+_wallTiless = NodePath("TileLayers/Walls")
+_targetTiless = NodePath("TileLayers/Targets")
+_boxesTiles = NodePath("TileLayers/Boxes")
+_debug = NodePath("Debug")
 
-[node name="Floor" type="TileMapLayer" parent="." unique_id=1877902000]
-tile_map_data = PackedByteArray(0, 0, 2, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0)
+[node name="TileLayers" type="Node2D" parent="." unique_id=905751543]
+
+[node name="Floor" type="TileMapLayer" parent="TileLayers" unique_id=1877902000]
 tile_set = SubResource("TileSet_gtl01")
+
+[node name="Walls" type="TileMapLayer" parent="TileLayers" unique_id=339579083]
+tile_set = SubResource("TileSet_gtl01")
+
+[node name="Targets" type="TileMapLayer" parent="TileLayers" unique_id=471900090]
+tile_set = SubResource("TileSet_gtl01")
+
+[node name="Boxes" type="TileMapLayer" parent="TileLayers" unique_id=288780014]
+tile_set = SubResource("TileSet_gtl01")
+
+[node name="Debug" type="Sprite2D" parent="." unique_id=442437596]
+modulate = Color(1, 0, 1, 1)
+texture = ExtResource("2_3hkb6")
+region_enabled = true
+region_rect = Rect2(210, 19.200005, 27, 30.399998)

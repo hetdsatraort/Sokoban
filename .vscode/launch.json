@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Game",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${config:godot.path}",
+      "args": [
+        "--windowed",
+        "--position",
+        "100,100",
+      ],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "console": "internalConsole",
+    },
+    {
+      "name": "Debug Current Scene",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${config:godot.path}",
+      "args": [
+        "${fileDirname}/${fileBasenameNoExtension}.tscn",
+        "--windowed",
+        "--position",
+        "100,100",
+      ],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "console": "internalConsole",
+    }
+  ]
+}
